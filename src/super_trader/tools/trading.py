@@ -41,6 +41,8 @@ from super_trader.models import (
     HistoricalQuoteModel,
     HistoricalQuotesResponseModel,
     CorrelationModel,
+    TickerSearchResultModel,
+    TickerSearchResponseModel,
 )
 
 
@@ -96,6 +98,66 @@ async def get_current_stock_price(ticker: str) -> StockPriceModel:
         currency=info.get("currency", "USD"),
         market_state=info.get("marketState"),
     )
+
+
+@mcp.tool
+async def search_tickers(
+    query: str,
+    limit: int = 10,
+) -> TickerSearchResponseModel:
+    """Search for tickers by company name or symbol using Yahoo Finance.
+    
+    Args:
+        query: Search query (company name, ticker symbol, or partial match).
+        limit: Maximum number of results to return (default: 10).
+    
+    Returns:
+        TickerSearchResponseModel with list of TickerSearchResultModel containing:
+        - symbol: Ticker symbol
+        - name: Company/fund name
+        - exchange: Exchange (e.g., 'NASDAQ', 'NYSE')
+        - type: Security type ('Equity', 'ETF', 'Mutual Fund', etc.)
+        - currency: Trading currency
+        - sector: Business sector
+        - industry: Business industry
+    
+    Useful for finding the correct ticker symbol when you only know the company name.
+    """
+    try:
+        # Use yfinance Search class
+        search_obj = yf.Search(query, max_results=limit)
+        quotes = search_obj.quotes
+        
+        if not quotes:
+            return TickerSearchResponseModel(
+                query=query,
+                results=[],
+                count=0
+            )
+        
+        tickers = []
+        for item in quotes[:limit]:
+            tickers.append(TickerSearchResultModel(
+                symbol=item.get('symbol', ''),
+                name=item.get('longname') or item.get('shortname'),
+                exchange=item.get('exchange'),
+                type=item.get('quoteType'),
+                currency=item.get('currency'),
+                sector=item.get('sector'),
+                industry=item.get('industry'),
+            ))
+        
+        return TickerSearchResponseModel(
+            query=query,
+            results=tickers,
+            count=len(tickers)
+        )
+    except Exception as e:
+        return TickerSearchResponseModel(
+            query=query,
+            results=[],
+            count=0
+        )
 
 
 @mcp.tool

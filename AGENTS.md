@@ -53,10 +53,11 @@ src/super_trader/
 - **Build**: `uv_build` backend.
 - **Index data**: CSV files in `data/` directory (e.g., `nasdaq100.csv`, `sp500.csv`, `wig20.csv`, etc.)
 
-## Tools (22 tools in `tools/trading.py`)
+## Tools (23 tools in `tools/trading.py`)
 
 ### Stock/ETF Basics
 - `get_current_stock_price(ticker)` — Real-time price with pre/post market
+- `search_tickers(query, limit?)` — Search tickers by company name or symbol (default: 10 results)
 - `get_company_info(ticker)` — Profile, financials, valuation, dividends
 - `get_company_news(ticker)` — Latest news articles
 - `get_dividend_details(ticker)` — Full dividend history + metrics
