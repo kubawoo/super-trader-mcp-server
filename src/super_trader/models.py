@@ -430,3 +430,24 @@ class BetaModel(BaseModel):
     benchmark_returns_mean: float | None = None
     benchmark_returns_std: float | None = None
     error: str | None = None
+
+
+# ==================== TICKER SEARCH MODELS ====================
+
+
+class TickerSearchResultModel(BaseModel):
+    """Single ticker search result."""
+    symbol: str
+    name: str | None = None
+    exchange: str | None = None
+    type: str | None = None  # 'Equity', 'ETF', 'Mutual Fund', etc.
+    currency: str | None = None
+    sector: str | None = None
+    industry: str | None = None
+
+
+class TickerSearchResponseModel(BaseModel):
+    """Response model for ticker search."""
+    query: str
+    results: list[TickerSearchResultModel]
+    count: int

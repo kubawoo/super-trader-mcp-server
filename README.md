@@ -94,6 +94,7 @@ For instructions on setting up a client like [llama.cpp](docs/llama_cpp_integrat
 | `get_current_time` | Returns the current system time | `fmt` (str) | `%H:%M` |
 | `get_current_date` | Returns the current system date | `fmt` (str) | `%Y-%m-%d` |
 | `get_current_stock_price` | Returns the current price of a stock or ETF (regular, pre, post market) | `ticker` (str) | - |
+| `search_tickers` | Search for tickers by company name or symbol | `query`, `limit?` | `10` |
 | `get_historical_quotes` | Returns OHLCV historical price data | `ticker`, `period`, `interval` | `1y`, `1d` |
 | `get_top_holdings` | Returns the top holdings of an ETF/fund | `ticker` (str) | - |
 | `get_etf_equity_stats` | Returns equity valuation metrics (P/E, P/B, P/S, P/CF) for an ETF vs category | `ticker` (str) | - |
@@ -146,6 +147,9 @@ For instructions on setting up a client like [llama.cpp](docs/llama_cpp_integrat
 ```bash
 # Run date/time example client
 uv run python examples/date_time_client.py
+
+# Run ticker search example client
+uv run python examples/search_tickers_client.py
 
 # Run beta analysis example client
 uv run python examples/beta_client.py AAPL
